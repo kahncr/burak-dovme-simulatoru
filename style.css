@@ -1,0 +1,429 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--background, #f3eadf);
+  color: var(--foreground, #1c1613);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Tactile Comic-Workshop Header */
+.hud-panel {
+  background: var(--card, #fbf6ee);
+  border: 2px solid var(--foreground, #1c1613);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 0 rgba(28, 22, 19, 0.85);
+}
+
+.hud-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+h1#game-title {
+  margin: 0;
+  font-size: clamp(17px, 2.3vw, 21px);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--foreground, #1c1613);
+}
+
+.round-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--secondary, #efe4d4);
+  color: var(--secondary-foreground, #7c3314);
+  border: 1.5px solid var(--foreground, #1c1613);
+  white-space: nowrap;
+}
+
+.ko-counter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--background, #f3eadf);
+  color: var(--foreground, #1c1613);
+  border: 1.5px solid var(--foreground, #1c1613);
+  font-variant-numeric: tabular-nums;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Health + Ulti Strip */
+.meters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.hp-wrap {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hp-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hp-name {
+  color: var(--foreground, #1c1613);
+}
+
+.hp-readout {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground, #65584e);
+}
+
+.hp-track {
+  position: relative;
+  height: 15px;
+  border-radius: 8px;
+  background: var(--background, #f3eadf);
+  border: 2px solid var(--foreground, #1c1613);
+  overflow: hidden;
+}
+
+.hp-trail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: var(--warning, #f59e0b);
+  transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hp-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(90deg, var(--error, #dc2626) 0%, var(--warning, #f59e0b) 55%, var(--success, #15803d) 100%);
+  transition: width 110ms ease-out;
+}
+
+.ulti-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 280px;
+}
+
+.ulti-meter-track {
+  flex: 1;
+  min-width: 74px;
+  height: 12px;
+  border-radius: 7px;
+  background: var(--background, #f3eadf);
+  border: 2px solid var(--foreground, #1c1613);
+  overflow: hidden;
+}
+
+.ulti-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--warning, #f59e0b), var(--error, #dc2626));
+  transition: width 150ms ease;
+}
+
+/* Tactile Buttons & SVG Icons */
+.icon-svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.weapon-svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.btn {
+  appearance: none;
+  border: 2px solid var(--foreground, #1c1613);
+  background: var(--background, #f3eadf);
+  color: var(--foreground, #1c1613);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 0 3px 0 rgba(28, 22, 19, 0.85);
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(28, 22, 19, 0.9);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(28, 22, 19, 0.85);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: 0 1px 0 rgba(28, 22, 19, 0.4);
+}
+
+.btn.toggled {
+  background: var(--secondary, #efe4d4);
+  border-color: var(--primary, #c45d2c);
+  color: var(--secondary-foreground, #7c3314);
+}
+
+.btn-ulti {
+  background: var(--error, #dc2626);
+  color: var(--primary-foreground, #fffaf2);
+  white-space: nowrap;
+}
+
+.btn-ulti.ready {
+  animation: ultiPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes ultiPulse {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-durum {
+  background: var(--success, #15803d);
+  color: var(--primary-foreground, #fffaf2);
+}
+
+/* Stage */
+.stage-card {
+  background: var(--card, #fbf6ee);
+  border: 2px solid var(--foreground, #1c1613);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 4px 0 rgba(28, 22, 19, 0.85);
+}
+
+#game-canvas {
+  width: 100%;
+  height: clamp(325px, 50vh, 440px);
+  display: block;
+  border-radius: 10px;
+  border: 1.5px solid var(--border, #dfd2c0);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+#game-canvas.grab-mode {
+  cursor: grab;
+}
+
+#game-canvas.grabbing {
+  cursor: grabbing;
+}
+
+/* Weapon Arsenal Dock */
+.weapon-dock {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weapon-btn {
+  position: relative;
+  appearance: none;
+  background: var(--card, #fbf6ee);
+  border: 2px solid var(--foreground, #1c1613);
+  border-radius: 11px;
+  padding: 9px 6px 8px;
+  color: var(--foreground, #1c1613);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(28, 22, 19, 0.85);
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+}
+
+.weapon-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(28, 22, 19, 0.9);
+}
+
+.weapon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(28, 22, 19, 0.85);
+}
+
+.weapon-btn.active {
+  background: var(--secondary, #efe4d4);
+  border-color: var(--primary, #c45d2c);
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 var(--primary, #c45d2c);
+}
+
+.weapon-key {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted-foreground, #65584e);
+  line-height: 1;
+}
+
+.weapon-name {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.weapon-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground, #65584e);
+  line-height: 1.15;
+}
+
+/* Sandbox Prop & Modifier Bar */
+.sandbox-panel {
+  background: var(--card, #fbf6ee);
+  border: 2px solid var(--foreground, #1c1613);
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 3px 0 rgba(28, 22, 19, 0.85);
+}
+
+.sandbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sandbox-label {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted-foreground, #65584e);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 2px;
+}
+
+.prop-btn {
+  padding: 6px 9px;
+}
+
+.hint-bar {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground, #65584e);
+  margin: 0;
+}
+
+@media (max-width: 639px) {
+  .app-shell {
+    padding: 8px 10px 14px;
+    gap: 8px;
+  }
+
+  .hud-panel {
+    padding: 9px 10px;
+  }
+
+  .weapon-dock {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .weapon-btn {
+    padding: 8px 4px;
+  }
+
+  .sandbox-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sandbox-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sandbox-label {
+    grid-column: 1 / -1;
+  }
+}
